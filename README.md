@@ -27,11 +27,11 @@ En el hospedaje publicado, `DATABASE_URL` lo entrega la plataforma. Las migracio
 
 ## Roles
 
-- **Administrador**: control total, usuarios y todos los módulos.
+- **Administrador**: control total, usuarios, ajustes de identidad y todos los módulos.
 - **Líder de ministerio**: inventario y mantenimiento de su área; agenda y asignación de sus servidores.
 - **Servidor**: consulta servicios, confirma asistencia o informa que no puede asistir.
 
-El administrador cambia su contraseña en **Mi cuenta**. También puede restablecer la de otra persona en **Usuarios**.
+El administrador cambia su contraseña en **Mi cuenta**. También puede restablecer la de otra persona en **Usuarios**. En **Ajustes** edita el nombre, el lema, el logo y los colores de la iglesia.
 
 Los datos de ejemplo se pueden editar o eliminar desde cada pantalla.
 

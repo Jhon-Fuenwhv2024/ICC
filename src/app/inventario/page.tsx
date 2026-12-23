@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { Plus, Search } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
+import { PageHeader } from "@/components/PageHeader";
 import { requireRole } from "@/lib/auth";
 import { CATEGORIES, CATEGORY_LABELS, STATUSES, STATUS_LABELS } from "@/lib/constants";
 import { formatDate } from "@/lib/format";
@@ -16,16 +18,17 @@ export default async function InventoryPage({
 
   return (
     <AppShell user={user} current="/inventario">
-      <div className="row" style={{ justifyContent: "space-between" }}>
-        <div>
-          <h1>Inventario</h1>
-          <p className="lead">Equipos, instrumentos y recursos de la iglesia.</p>
-        </div>
-        <Link href="/inventario/nuevo" className="btn">
-          Registrar equipo
-        </Link>
-      </div>
-      <form className="filters" method="get">
+      <PageHeader
+        title="Inventario"
+        lead="Equipos, instrumentos y recursos de la iglesia."
+        action={
+          <Link href="/inventario/nuevo" className="btn">
+            <Plus size={16} />
+            Registrar equipo
+          </Link>
+        }
+      />
+      <form className="filters card" method="get">
         <input name="q" placeholder="Buscar nombre, marca, serial o lugar" defaultValue={filters.q ?? ""} />
         <select name="category" defaultValue={filters.category ?? ""}>
           <option value="">Todas las categorías</option>
@@ -44,6 +47,7 @@ export default async function InventoryPage({
           ))}
         </select>
         <button className="btn secondary" type="submit">
+          <Search size={16} />
           Filtrar
         </button>
       </form>
@@ -52,8 +56,8 @@ export default async function InventoryPage({
           <article key={item.id} className="card">
             <div className="row" style={{ justifyContent: "space-between" }}>
               <div>
-                <Link href={`/inventario/${item.id}`}>
-                  <strong>{item.name}</strong>
+                <Link href={`/inventario/${item.id}`} className="item-link">
+                  {item.name}
                 </Link>
                 <div className="muted">{item.brand_model ?? "Sin marca / modelo"}</div>
               </div>

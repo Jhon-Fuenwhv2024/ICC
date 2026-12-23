@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { saveEventAction } from "@/app/actions";
 import { AppShell } from "@/components/AppShell";
+import { PageHeader } from "@/components/PageHeader";
 import { canSchedule, requireUser } from "@/lib/auth";
 import { EVENT_TYPE_LABELS, EVENT_TYPES } from "@/lib/constants";
 import { asDate, formatDate, monthMatrix, todayIso } from "@/lib/format";
@@ -33,20 +34,20 @@ export default async function AgendaPage({
 
   return (
     <AppShell user={user} current="/agenda">
-      <div className="row" style={{ justifyContent: "space-between" }}>
-        <div>
-          <h1>Agenda</h1>
-          <p className="lead">Servicios, ensayos, actividades y eventos.</p>
-        </div>
-        <div className="row">
-          <Link href="/agenda?vista=lista" className={`btn small ${view === "lista" ? "" : "secondary"}`}>
-            Lista
-          </Link>
-          <Link href={`/agenda?vista=calendario&mes=${year}-${String(month).padStart(2, "0")}`} className={`btn small ${view === "calendario" ? "" : "secondary"}`}>
-            Calendario
-          </Link>
-        </div>
-      </div>
+      <PageHeader
+        title="Agenda"
+        lead="Servicios, ensayos, actividades y eventos."
+        action={
+          <div className="row">
+            <Link href="/agenda?vista=lista" className={`btn small ${view === "lista" ? "" : "secondary"}`}>
+              Lista
+            </Link>
+            <Link href={`/agenda?vista=calendario&mes=${year}-${String(month).padStart(2, "0")}`} className={`btn small ${view === "calendario" ? "" : "secondary"}`}>
+              Calendario
+            </Link>
+          </div>
+        }
+      />
 
       {canSchedule(user) ? (
         <form action={saveEventAction} className="form card" style={{ marginBottom: "1rem" }}>

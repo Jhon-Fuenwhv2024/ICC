@@ -9,6 +9,8 @@ export function proxy(request: NextRequest) {
     pathname.startsWith("/_next") ||
     pathname.startsWith("/favicon") ||
     pathname === "/og.jpg" ||
+    pathname === "/logo-icc.png" ||
+    pathname === "/api/logo" ||
     pathname.endsWith(".svg") ||
     pathname.endsWith(".ico")
   ) {

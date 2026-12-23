@@ -1,5 +1,6 @@
 import { respondAssignmentAction } from "@/app/actions";
 import { AppShell } from "@/components/AppShell";
+import { PageHeader } from "@/components/PageHeader";
 import { requireUser } from "@/lib/auth";
 import { ATTENDANCE_LABELS, EVENT_TYPE_LABELS } from "@/lib/constants";
 import { asTime, formatLongDate } from "@/lib/format";
@@ -11,11 +12,10 @@ export default async function MyServicePage() {
 
   return (
     <AppShell user={user} current="/mi-servicio">
-      <h1>Mi servicio</h1>
-      <p className="lead">
-        {user.ministry_name ? `Ministerio: ${user.ministry_name}. ` : ""}
-        Confirme su asistencia o deje una nota si necesita un cambio.
-      </p>
+      <PageHeader
+        title="Mi servicio"
+        lead={`${user.ministry_name ? `Ministerio: ${user.ministry_name}. ` : ""}Confirme su asistencia o deje una nota si necesita un cambio.`}
+      />
       <div className="stack">
         {assignments.length === 0 ? <div className="card">No tiene actividades asignadas por ahora.</div> : null}
         {assignments.map((item) => (

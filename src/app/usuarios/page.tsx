@@ -1,5 +1,6 @@
 import { saveUserAction } from "@/app/actions";
 import { AppShell } from "@/components/AppShell";
+import { PageHeader } from "@/components/PageHeader";
 import { requireRole } from "@/lib/auth";
 import { ROLE_LABELS, ROLES } from "@/lib/constants";
 import { listMinistries, listUsers } from "@/lib/queries";
@@ -15,8 +16,7 @@ export default async function UsersPage({
 
   return (
     <AppShell user={user} current="/usuarios">
-      <h1>Usuarios</h1>
-      <p className="lead">Cree cuentas, asigne roles y restablezca contraseñas.</p>
+      <PageHeader title="Usuarios" lead="Cree cuentas, asigne roles y restablezca contraseñas." />
       {params.error ? <p className="alert">Revise los datos: correo, nombre, rol, ministerio y contraseña de al menos 8 caracteres.</p> : null}
       <form action={saveUserAction} className="form card" style={{ marginBottom: "1rem" }}>
         <h2>Nueva cuenta</h2>
@@ -75,7 +75,7 @@ export default async function UsersPage({
             <input type="hidden" name="id" value={person.id} />
             <div className="row" style={{ justifyContent: "space-between" }}>
               <strong>{person.full_name}</strong>
-              <span className="muted">{person.active ? "Activo" : "Inactivo"}</span>
+              <span className={`badge ${person.active ? "confirmado" : "no_puede"}`}>{person.active ? "Activo" : "Inactivo"}</span>
             </div>
             <div className="form-row">
               <label>

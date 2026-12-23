@@ -1,5 +1,6 @@
 import { AppShell } from "@/components/AppShell";
 import { ItemForm } from "@/components/ItemForm";
+import { PageHeader } from "@/components/PageHeader";
 import { requireRole } from "@/lib/auth";
 import { listAssignableUsers, listMinistries } from "@/lib/queries";
 
@@ -9,8 +10,7 @@ export default async function NewItemPage() {
   const people = await listAssignableUsers(user);
   return (
     <AppShell user={user} current="/inventario">
-      <h1>Registrar equipo</h1>
-      <p className="lead">Complete los datos del artículo. Podrá editarlos después.</p>
+      <PageHeader title="Registrar equipo" lead="Complete los datos del artículo. Podrá editarlos después." />
       <ItemForm user={user} ministries={ministries} people={people} />
     </AppShell>
   );

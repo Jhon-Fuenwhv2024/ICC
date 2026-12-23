@@ -19,6 +19,8 @@ import {
 import { sql } from "@/lib/db";
 import { hashPassword, verifyPassword } from "@/lib/password";
 import { getInventoryItemById } from "@/lib/queries";
+import { isHexColor } from "@/lib/brand";
+import { detectImageMime } from "@/lib/settings";
 
 function text(form: FormData, key: string): string {
   return String(form.get(key) ?? "").trim();
@@ -411,4 +413,67 @@ export async function respondAssignmentAction(form: FormData) {
   );
   refresh(["/mi-servicio", "/agenda", "/"]);
   redirect("/mi-servicio");
+}
+
+const LOGO_MAX_BYTES = 1_048_576;
+
+export async function saveSettingsAction(form: FormData) {
+  await requireRole(["admin"]);
+  const fullName = text(form, "full_name");
+  const shortName = text(form, "short_name");
+  const motto = text(form, "motto") || "Gestión interna";
+  const welcome = optional(form, "welcome_message");
+  const location = optional(form, "location");
+  const accent = text(form, "accent_color").toLowerCase();
+  if (!fullName || fullName.length > 120 || !shortName || shortName.length > 40 || motto.length > 80 || !isHexColor(accent)) {
+    redirect("/ajustes?error=datos");
+  }
+  if ((welcome && welcome.length > 240) || (location && location.length > 80)) {
+    redirect("/ajustes?error=datos");
+  }
+  await sql(
+    `update church_settings
+     set full_name = $1, short_name = $2, motto = $3, welcome_message = $4, location = $5,
+         accent_color = $6, updated_at = now()
+     where id = 1`,
+    [fullName, shortName, motto, welcome, location, accent],
+  );
+  revalidatePath("/", "layout");
+  redirect("/ajustes?ok=datos");
+}
+
+export async function uploadLogoAction(form: FormData) {
+  await requireRole(["admin"]);
+  const file = form.get("logo");
+  if (!(file instanceof File) || file.size <= 0 || file.size > LOGO_MAX_BYTES) {
+    redirect("/ajustes?error=logo");
+  }
+  const declared = file.type;
+  if (declared && !["image/png", "image/jpeg", "image/webp"].includes(declared)) {
+    redirect("/ajustes?error=logo");
+  }
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const mime = detectImageMime(bytes);
+  if (!mime || (declared && declared !== mime)) {
+    redirect("/ajustes?error=logo");
+  }
+  await sql(
+    `update church_settings
+     set logo_bytes = $1, logo_mime = $2, logo_updated_at = now(), updated_at = now()
+     where id = 1`,
+    [Buffer.from(bytes), mime],
+  );
+  revalidatePath("/", "layout");
+  redirect("/ajustes?ok=logo");
+}
+
+export async function restoreLogoAction() {
+  await requireRole(["admin"]);
+  await sql(
+    `update church_settings
+     set logo_bytes = null, logo_mime = null, logo_updated_at = now(), updated_at = now()
+     where id = 1`,
+  );
+  revalidatePath("/", "layout");
+  redirect("/ajustes?ok=restaurado");
 }

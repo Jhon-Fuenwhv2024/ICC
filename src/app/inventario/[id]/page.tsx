@@ -9,6 +9,7 @@ import {
 } from "@/app/actions";
 import { AppShell } from "@/components/AppShell";
 import { ItemForm } from "@/components/ItemForm";
+import { PageHeader } from "@/components/PageHeader";
 import { canManageInventory, requireRole } from "@/lib/auth";
 import { MAINT_KIND_LABELS, MAINT_KINDS, STATUS_LABELS } from "@/lib/constants";
 import { asDate, formatDate, todayIso } from "@/lib/format";
@@ -37,11 +38,11 @@ export default async function ItemDetailPage({ params }: { params: Promise<{ id:
 
   return (
     <AppShell user={user} current="/inventario">
-      <h1>{item.name}</h1>
-      <p className="lead">
-        {item.ministry_name ?? "Sin ministerio"} ·{" "}
-        <span className={`badge ${item.status}`}>{STATUS_LABELS[item.status]}</span>
-      </p>
+      <PageHeader
+        title={item.name}
+        lead={item.ministry_name ?? "Sin ministerio"}
+        action={<span className={`badge ${item.status}`}>{STATUS_LABELS[item.status]}</span>}
+      />
       <ItemForm user={user} item={{ ...item, registered_at: asDate(item.registered_at) }} ministries={ministries} people={people} />
 
       <section className="card" style={{ marginTop: "1rem" }}>

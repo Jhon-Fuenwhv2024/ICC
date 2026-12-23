@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { assignServerAction, deleteAssignmentAction, deleteEventAction, saveEventAction } from "@/app/actions";
 import { AppShell } from "@/components/AppShell";
+import { PageHeader } from "@/components/PageHeader";
 import { canSchedule, requireUser } from "@/lib/auth";
 import { ATTENDANCE_LABELS, EVENT_TYPE_LABELS, EVENT_TYPES } from "@/lib/constants";
 import { asDate, asTime, formatLongDate } from "@/lib/format";
@@ -22,11 +23,10 @@ export default async function EventDetailPage({ params }: { params: Promise<{ id
 
   return (
     <AppShell user={user} current="/agenda">
-      <h1>{event.title}</h1>
-      <p className="lead">
-        {EVENT_TYPE_LABELS[event.event_type]} · {formatLongDate(event.event_date)} · {asTime(event.start_time) || "hora por confirmar"}
-        {event.location ? ` · ${event.location}` : ""}
-      </p>
+      <PageHeader
+        title={event.title}
+        lead={`${EVENT_TYPE_LABELS[event.event_type]} · ${formatLongDate(event.event_date)} · ${asTime(event.start_time) || "hora por confirmar"}${event.location ? ` · ${event.location}` : ""}`}
+      />
       {event.description ? <p>{event.description}</p> : null}
 
       {user.role === "admin" ? (

@@ -1,5 +1,6 @@
 import { changePasswordAction } from "@/app/actions";
 import { AppShell } from "@/components/AppShell";
+import { PageHeader } from "@/components/PageHeader";
 import { requireUser } from "@/lib/auth";
 import { ROLE_LABELS } from "@/lib/constants";
 
@@ -12,11 +13,10 @@ export default async function AccountPage({
   const params = await searchParams;
   return (
     <AppShell user={user} current="/cuenta">
-      <h1>Mi cuenta</h1>
-      <p className="lead">
-        {user.full_name} · {ROLE_LABELS[user.role]}
-        {user.ministry_name ? ` · ${user.ministry_name}` : ""}
-      </p>
+      <PageHeader
+        title="Mi cuenta"
+        lead={`${user.full_name} · ${ROLE_LABELS[user.role]}${user.ministry_name ? ` · ${user.ministry_name}` : ""}`}
+      />
       <div className="card" style={{ marginBottom: "1rem" }}>
         <p>
           Correo: <strong>{user.email}</strong>
